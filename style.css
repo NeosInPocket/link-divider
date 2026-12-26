@@ -37,6 +37,11 @@ input[type=checkbox] { margin: 0; width: 17px; min-height: auto; height: 17px; a
 textarea { resize: vertical; line-height: 1.5; }
 #generator { display: grid; gap: 16px; min-width: 0; }
 #generator .panel { min-width: 0; }
+.mode { display: flex; gap: 4px; background: #eff2fa; padding: 4px; border-radius: 10px; margin-bottom: 20px; }
+.mode button { flex: 1; background: transparent; border: 0; padding: 10px 4px; }
+.mode button[aria-pressed=true] { background: #fff; color: #414fb5; box-shadow: 0 1px 4px #14275c24; }
+#generator.parts-only .full-only { display: none; }
+#generator.parts-only .pair { grid-template-columns: 1fr; }
 .output-panel { position: sticky; top: 16px; }
 pre { min-height: 0; height: clamp(260px,calc(100dvh - 300px),830px); margin-top: 18px; line-height: 1.6; }
 pre.empty { height: auto; min-height: 220px; line-height: 2; }
@@ -54,7 +59,7 @@ a { color: #414fb5; }
   .workspace { grid-template-columns: minmax(0,1fr); gap: 16px; }
   .panel { padding: 18px; }
   .output-panel { position: static; }
-  .output-panel .primary-button { display: none; }
+  #generator:not(.parts-only) + .output-panel .primary-button { display: none; }
   pre { height: 60dvh; }
   header .row { width: 100%; flex-wrap: wrap; }
   header .row button { white-space: normal; }

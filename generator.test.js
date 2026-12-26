@@ -2,6 +2,19 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { splitUrl, generateJson } from './generator.js';
 
+test('режим «Только ссылка» возвращает плоский объект без полей новостей и юридических ссылок', () => {
+  const url = 'https://example.org/path?a=1#точка';
+  const mode = { partsOnly: true };
+  for (const partCount of ['1', '7', '14', '30']) {
+    const pieces = generateJson({ url, partCount }, mode);
+    assert.equal(Object.keys(pieces).length, Number(partCount));
+    assert.ok(Object.values(pieces).every(value => typeof value === 'string' && value.length));
+    assert.equal(Object.values(pieces).join(''), url);
+  }
+  assert.throws(() => generateJson({ url: 'invalid', partCount: 1 }, mode));
+  assert.throws(() => generateJson({ url, partCount: 100 }, mode));
+});
+
 test('14 непустых частей с уникальными упорядоченными ключами точно восстанавливают URL', () => {
   for (const url of ['https://a.co/x/', 'https://snapjoygames.com/', 'https://пример.рф/🎮?a=%20#section']) {
     for (let run = 0; run < 200; run++) {

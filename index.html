@@ -23,27 +23,31 @@
     <div class="workspace">
       <form id="generator" autocomplete="off" spellcheck="false">
         <section class="panel">
+          <div class="mode" role="group" aria-label="Режим генерации">
+            <button type="button" id="full-mode" aria-pressed="true">Полный JSON</button>
+            <button type="button" id="parts-mode" aria-pressed="false">Только ссылка</button>
+          </div>
           <div class="row">
             <select id="saved" aria-label="Сохранённые проекты"><option value="">Новый проект</option></select>
             <button type="button" id="create">+ Новый</button>
           </div>
-          <label>Название проекта <span class="muted">· только для списка</span>
+          <label class="full-only">Название проекта <span class="muted">· только для списка</span>
             <input name="project" placeholder="По умолчанию — домен ссылки">
           </label>
           <label>Основная ссылка<input name="url" type="url" placeholder="https://snapjoygames.com/" required></label>
           <div class="pair">
             <label>Количество частей<input required name="partCount" type="number" min="1" step="1"></label>
-            <label>Позиция ссылки<input required name="position" type="number" min="1" step="1"></label>
+            <label class="full-only">Позиция ссылки<input required name="position" type="number" min="1" step="1"></label>
           </div>
           <p class="hint" id="slot"></p>
         </section>
-        <section class="panel">
+        <section class="panel full-only">
           <h2>Юридические ссылки</h2>
           <label>privacyPolicy<input name="privacyPolicy" type="url" placeholder="https://example.com/privacy.html" required></label>
           <label>support<input name="support" type="url" placeholder="https://example.com/support.html" required></label>
           <label>termsOfUse<input name="termsOfUse" type="url" placeholder="https://example.com/terms.html" required></label>
         </section>
-        <section class="panel">
+        <section class="panel full-only">
           <h2>Поля JSON</h2>
           <div class="pair">
             <label>Корневой ключ<input name="primary" required></label>
@@ -55,7 +59,7 @@
           </div>
           <p class="hint">Пустой префикс повторяет название раздела. Для ключей tip-01, tip-02 укажите tip.</p>
         </section>
-        <section class="panel">
+        <section class="panel full-only">
           <div class="row"><h2>Новости</h2><span id="totals"></span></div>
           <p class="hint">Вставьте заголовки и описания в одном порядке. Место для ссылки оставлять не нужно.</p>
           <label>Заголовки <span class="muted">· по одному в строке</span>

@@ -46,11 +46,17 @@ export function itemKey(prefix, number) {
   return prefix + '-' + String(number).padStart(2, '0');
 }
 
-export function generateJson(fields) {
+export function generateJson(fields, { partsOnly = false } = {}) {
   const data = { ...defaults, ...fields };
   for (const key of Object.keys(defaults)) {
     if (typeof data[key] === 'string') data[key] = data[key].trim();
   }
+  for (const key of partsOnly ? ['url'] : ['url', ...reserved]) {
+    if (!URL.canParse(data[key]) || !/^https?:\/\//i.test(data[key]) || /\s/.test(data[key])) {
+      throw new Error(`Введите полную ссылку с http:// или https:// в поле ${key === 'url' ? '«Основная ссылка»' : key}.`);
+    }
+  }
+  if (partsOnly) return splitUrl(data.url, Number(data.partCount));
   const { primary, secondary, titleKey, detailKey, priorityKey } = data;
   if (![primary, secondary, titleKey, detailKey, priorityKey].every(Boolean)) {
     throw new Error('Заполните имена полей JSON.');
@@ -58,11 +64,6 @@ export function generateJson(fields) {
   if (reserved.includes(secondary)) throw new Error('Название раздела совпадает с одной из юридических ссылок.');
   if (new Set([titleKey, detailKey, priorityKey]).size !== 3) {
     throw new Error('Имена полей заголовка, описания и приоритета должны различаться.');
-  }
-  for (const key of ['url', ...reserved]) {
-    if (!URL.canParse(data[key]) || !/^https?:\/\//i.test(data[key]) || /\s/.test(data[key])) {
-      throw new Error(`Введите полную ссылку с http:// или https:// в поле ${key === 'url' ? '«Основная ссылка»' : key}.`);
-    }
   }
   const { titles, details } = readTexts(data);
   if (titles.length !== details.length) throw new Error(`Заголовков — ${titles.length}, описаний — ${details.length}. Для каждой новости нужны оба текста.`);
