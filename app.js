@@ -1,5 +1,5 @@
-import { defaults, generateJson, itemKey, readTexts } from './generator.js';
-import { connectCloud, derive, mergeRecords, seal, unseal } from './sync.js';
+import { defaults, generateJson, itemKey, readTexts } from './generator.js?v=b4a1e172ba8c';
+import { connectCloud, derive, mergeRecords, seal, unseal } from './sync.js?v=d5cf46877398';
 
 const $ = id => document.getElementById(id);
 const form = $('generator');
@@ -148,6 +148,7 @@ function switchMode(partsOnly) {
 }
 $('full-mode').onclick = () => switchMode(false);
 $('parts-mode').onclick = () => switchMode(true);
+if (new URLSearchParams(location.search).get('mode') === 'parts') switchMode(true);
 
 form.addEventListener('input', () => {
   state.draft = { id: state.draft.id, partsOnly: !!state.draft.partsOnly, fields: readFields(), json: '', updated: Date.now() };
